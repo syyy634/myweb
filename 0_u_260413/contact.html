@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | 이수연 포트폴리오</title>
+    <!-- Fonts -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 새로운 Contact 페이지 전용 스타일 (라이트 모드) */
+        body {
+            background-color: var(--bg-base); 
+            color: var(--text-main);
+        }
+
+        .contact-page-hero {
+            padding-top: 150px;
+            padding-bottom: 30px;
+            text-align: center;
+        }
+
+        .contact-page-hero h1 {
+            font-size: 3rem;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .contact-page-hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form-container {
+            max-width: 600px;
+            margin: 0 auto 100px;
+            background-color: #ffffff; /* 카드 폼 배경: 흰색 */
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08); /* 부드러운 그림자 */
+            border: 1px solid rgba(0, 0, 0, 0.05); /* 옅은 테두리 */
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background-color: #f8fafc; /* 입력창 배경: 아주 밝은 회색 */
+            border: 1px solid #cbd5e1; /* 입력창 테두리 */
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 136, 255, 0.2);
+            background-color: #ffffff;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #0066FF; /* 파란색 버튼 */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #0052cc;
+        }
+
+        /* 폼 전송 성공/실패 메시지 영역 */
+        #status-message {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        .status-success { color: #10b981; }
+        .status-error { color: #ef4444; }
+
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="glass-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Su-yeon<span class="dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#home">홈</a></li>
+                <li><a href="index.html#about">소개</a></li>
+                <li><a href="index.html#journey">성장 과정</a></li>
+                <li><a href="index.html#projects">프로젝트</a></li>
+                <li><a href="contact.html" class="active">연락처</a></li>
+                <li><a href="board.html">게시판</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Text -->
+    <div class="contact-page-hero fade-in-section is-visible">
+        <div class="container">
+            <h1>연락처 목록</h1>
+            <p>삼성전자 설비 가동률 혁신을 함께 논의하고 싶다면 메시지를 남겨주세요.</p>
+        </div>
+    </div>
+
+    <!-- Contact Form Container -->
+    <div class="container fade-in-section is-visible">
+        <div class="contact-form-container">
+            <!-- 
+                =========================================
+                수신용 이메일 설정 방법 (FormSubmit.co 사용)
+                =========================================
+                아래 폼은 leesu0304@naver.com 으로 이메일을 전송하도록 설정되었습니다.
+                최초 1회 전송 시 네이버 메일로 '이메일 주소 활성화' 안내 메일이 갈 수 있습니다. 해당 메일의 'Activate' 버튼을 눌러주세요.
+                이후부터는 자유롭게 작동합니다.
+                =========================================
+            -->
+            <form id="contact-form" action="https://formsubmit.co/leesu0304@naver.com" method="POST">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_subject" value="포트폴리오에서 새로운 문의가 도착했습니다!">
+                
+                <div style="margin-bottom: 25px; padding: 15px; background: rgba(0,136,255,0.05); border-radius: 8px; border: 1px solid rgba(0,136,255,0.1);">
+                    <span style="font-weight: 600; color: var(--primary);"><i class="fas fa-paper-plane"></i> 받는 사람 이메일:</span> 
+                    <span style="color: var(--text-main);">leesu0304@naver.com</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">이름 (Name)</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">이메일 (Email Address)</label>
+                    <!-- Formspree가 사용자 이메일로 회신(Reply-to)할 수 있도록 name="email" 이어야 합니다. -->
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">메시지 (Message)</label>
+                    <textarea id="message" name="message" class="form-control" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submit-button">메시지 보내기</button>
+                <div id="status-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-logo">Su-yeon<span class="dot">.</span></p>
+                <p>© 2026 Lee Su-yeon. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // 일반 HTML Form 전송으로 변경하여 로컬파일(file://) 환경에서의 CORS 오류를 방지합니다.
+        // 전송 버튼 클릭 시 formsubmit.co 로 이동하며 메일이 발송됩니다.
+        const form = document.getElementById("contact-form");
+        const submitBtn = document.getElementById("submit-button");
+
+        form.addEventListener("submit", function() {
+            submitBtn.innerHTML = "발송 중입니다...";
+            submitBtn.style.opacity = '0.7';
+            // 버튼을 비활성화하지 않는 이유는 폼 전송이 진행되도록 놔두기 위함입니다.
+        });
+    </script>
+</body>
+</html>

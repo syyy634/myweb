@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자유 게시판 | 이수연 포트폴리오</title>
+    <!-- Fonts -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Board page styles */
+        body {
+            background-color: var(--bg-base);
+        }
+
+        .board-hero {
+            padding-top: 150px;
+            padding-bottom: 40px;
+            text-align: center;
+        }
+
+        .board-hero h1 {
+            font-size: 3rem;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .board-container {
+            max-width: 900px;
+            margin: 0 auto 100px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            padding: 40px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Write Form */
+        .write-section {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .write-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-family: var(--font-heading);
+            color: var(--primary);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .input-row input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        textarea.board-textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 15px;
+        }
+
+        .input-row input:focus, textarea.board-textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(0, 136, 255, 0.1);
+        }
+
+        .board-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .board-btn:hover {
+            background: var(--primary-light);
+        }
+
+        /* Post List */
+        .post-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .post-card {
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .post-card:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        .post-author {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .post-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .post-content {
+            white-space: pre-wrap;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        /* Edit Mode hidden initially */
+        .edit-form {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .edit-form.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="glass-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Su-yeon<span class="dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html#home">홈</a></li>
+                <li><a href="index.html#about">소개</a></li>
+                <li><a href="index.html#journey">성장 과정</a></li>
+                <li><a href="index.html#projects">프로젝트</a></li>
+                <li><a href="contact.html">연락처</a></li>
+                <li><a href="board.html" class="active">게시판</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Text -->
+    <div class="board-hero fade-in-section is-visible">
+        <div class="container">
+            <h1>자유 게시판</h1>
+            <p style="color: var(--text-muted);">질문이나 피드백, 요청사항을 자유롭게 남겨주세요.</p>
+        </div>
+    </div>
+
+    <!-- Board Container -->
+    <div class="container fade-in-section is-visible">
+        <div class="board-container">
+            
+            <!-- Write Section -->
+            <div class="write-section">
+                <h3>새 글 쓰기</h3>
+                <form id="write-form">
+                    <div class="input-row">
+                        <input type="text" id="post-author" placeholder="작성자 (이름/소속)" required>
+                        <input type="password" id="post-password" placeholder="비밀번호 (수정/삭제용)" required>
+                    </div>
+                    <textarea id="post-content" class="board-textarea" placeholder="내용을 작성해주세요..." required></textarea>
+                    <button type="submit" class="board-btn">등록하기 <i class="fas fa-pencil-alt"></i></button>
+                </form>
+            </div>
+
+            <!-- Post List Section -->
+            <div class="post-list" id="post-list">
+                <!-- Posts will be rendered here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-logo">Su-yeon<span class="dot">.</span></p>
+                <p>© 2026 Lee Su-yeon. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Board Logic (LocalStorage)
+        const postListEl = document.getElementById('post-list');
+        const writeForm = document.getElementById('write-form');
+        
+        let posts = JSON.parse(localStorage.getItem('board_posts')) || [];
+
+        // 초기 샘플 데이터 시딩
+        if (posts.length === 0) {
+            posts = [
+                {
+                    id: Date.now(),
+                    author: '관리자 (이수연)',
+                    password: 'admin',
+                    content: '안녕하세요! 엔지니어 이수연의 포트폴리오 방문을 환영합니다.\n이곳은 자유롭게 의견을 남기실 수 있는 오픈형 게시판입니다. 면접 제안이나 기술에 대한 질문 등 무엇이든 편하게 적어주세요!',
+                    date: new Date().toLocaleString()
+                }
+            ];
+            savePosts();
+        }
+
+        function savePosts() {
+            localStorage.setItem('board_posts', JSON.stringify(posts));
+        }
+
+        function renderPosts() {
+            postListEl.innerHTML = '';
+            // 최신 글이 위로 오도록 정렬
+            const sortedPosts = [...posts].sort((a,b) => b.id - a.id);
+            
+            sortedPosts.forEach(post => {
+                const card = document.createElement('div');
+                card.className = 'post-card';
+                card.innerHTML = `
+                    <div class="post-header">
+                        <span class="post-author"><i class="fas fa-user-circle"></i> ${escapeHTML(post.author)}</span>
+                        <span class="post-date">${post.date}</span>
+                    </div>
+                    <div class="post-content" id="content-${post.id}">${escapeHTML(post.content)}</div>
+                    
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="toggleEdit(${post.id})">수정</button>
+                        <button class="action-btn" onclick="deletePost(${post.id})">삭제</button>
+                    </div>
+
+                    <!-- Edit Form -->
+                    <div class="edit-form" id="edit-form-${post.id}">
+                        <input type="password" id="edit-pw-${post.id}" class="board-textarea" style="width: 200px; padding: 8px; min-height:0; margin-bottom: 10px;" placeholder="비밀번호 확인">
+                        <textarea id="edit-content-${post.id}" class="board-textarea">${escapeHTML(post.content)}</textarea>
+                        <button class="board-btn" onclick="submitEdit(${post.id})">수정 완료</button>
+                        <button class="action-btn" onclick="toggleEdit(${post.id})">취소</button>
+                    </div>
+                `;
+                postListEl.appendChild(card);
+            });
+        }
+
+        // 새 글 등록
+        writeForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const author = document.getElementById('post-author').value;
+            const password = document.getElementById('post-password').value;
+            const content = document.getElementById('post-content').value;
+
+            const newPost = {
+                id: Date.now(),
+                author,
+                password,
+                content,
+                date: new Date().toLocaleString()
+            };
+
+            posts.push(newPost);
+            savePosts();
+            renderPosts();
+            writeForm.reset();
+        });
+
+        // 수정 폼 열기/닫기
+        function toggleEdit(id) {
+            const editForm = document.getElementById(`edit-form-${id}`);
+            editForm.classList.toggle('active');
+        }
+
+        // 수정 처리
+        function submitEdit(id) {
+            const pwInput = document.getElementById(`edit-pw-${id}`).value;
+            const contentInput = document.getElementById(`edit-content-${id}`).value;
+            
+            const targetPost = posts.find(p => p.id === id);
+            
+            if (targetPost.password !== pwInput) {
+                alert('비밀번호가 일치하지 않습니다.');
+                return;
+            }
+
+            targetPost.content = contentInput;
+            targetPost.date = new Date().toLocaleString() + ' (수정됨)';
+            savePosts();
+            renderPosts();
+        }
+
+        // 삭제 처리
+        function deletePost(id) {
+            const targetPost = posts.find(p => p.id === id);
+            const userPw = prompt("게시글을 삭제하려면 비밀번호를 입력하세요.");
+            
+            if (userPw === null) return; // Cancelled
+            
+            if (targetPost.password !== userPw) {
+                alert('비밀번호가 일치하지 않습니다.');
+                return;
+            }
+
+            if (confirm("정말로 이 글을 삭제하시겠습니까?")) {
+                posts = posts.filter(p => p.id !== id);
+                savePosts();
+                renderPosts();
+            }
+        }
+
+        // XSS 방지용 이스케이프 함수
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+
+        // 초기 렌더링
+        renderPosts();
+    </script>
+</body>
+</html>
